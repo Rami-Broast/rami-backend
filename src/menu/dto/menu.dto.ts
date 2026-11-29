@@ -159,6 +159,15 @@ export class CreateProductDto {
   @IsOptional()
   @IsBoolean()
   isActive?: boolean;
+
+  @ApiPropertyOptional({
+    default: false,
+    description:
+      'Marketing flag: offer this item as a one-tap "add a drink / sauce" suggestion in the customer app cart. Off by default; the owner sets it per product in the admin panel. The customer app only one-taps items that need no variant/modifier choice.',
+  })
+  @IsOptional()
+  @IsBoolean()
+  isUpsell?: boolean;
 }
 
 export class UpdateProductDto extends PartialType(CreateProductDto) {}
