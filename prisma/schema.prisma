@@ -864,6 +864,12 @@ model Product {
   taxClass              TaxClass @default(STANDARD)
   sortOrder             Int      @default(0)
   isActive              Boolean  @default(true)
+  /// Marketing flag: surface this item as a one-tap "add a drink / sauce"
+  /// suggestion in the customer app's cart. Off by default — a product is only
+  /// offered as a quick-add when the owner deliberately marks it. The customer
+  /// app still only one-taps items that need no variant/modifier choice, so a
+  /// flagged item that requires a choice simply will not appear.
+  isUpsell              Boolean  @default(false)
 
   createdAt DateTime  @default(now())
   updatedAt DateTime  @updatedAt

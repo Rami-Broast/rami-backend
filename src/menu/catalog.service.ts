@@ -256,6 +256,10 @@ export class CatalogService {
               // the other, which would be a client computing a price.
               deliveryPriceMinor: applyDeliveryUplift(pickupPrice, uplift),
               taxClass: product.taxClass,
+              // Marketing flag — lets the customer app offer this as a one-tap
+              // quick-add (a drink, a sauce) in the cart. Set per product by the
+              // owner in the admin panel.
+              isUpsell: product.isUpsell,
               isAvailable,
               // When a timed stock-out ends, so a client can say "back in 20
               // minutes" instead of a bare "unavailable". Null when the item is

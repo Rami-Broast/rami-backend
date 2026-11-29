@@ -212,34 +212,38 @@ describe('Client write contracts (e2e)', () => {
       expect(updated.nameAr).toBe('قسم');
     });
 
-    it('creates a product with every field the form sends, including isActive', async () => {
-      // The new-product form offers an active toggle, so a product can be
-      // prepared as a draft. Creating one has to accept that field.
-      const created = await writes<{ id: string; isActive: boolean; sku: string | null }>(
-        owner,
-        'post',
-        '/menu/products',
-        {
-          categoryId,
-          name: `Product ${suffix}`,
-          nameAr: 'منتج',
-          description: 'A product',
-          sku: `SKU-${suffix}`,
-          basePriceMinor: 11_500,
-          taxClass: 'STANDARD',
-          isActive: false,
-          imageUrl: 'https://example.test/p.png',
-        },
-      );
+    it('creates a product with every field the form sends, including isActive and isUpsell', async () => {
+      // The new-product form offers an active toggle (draft a product) and a
+      // one-tap upsell toggle (offer it as a quick-add drink/sauce). Creating
+      // one has to accept both fields.
+      const created = await writes<{
+        id: string;
+        isActive: boolean;
+        isUpsell: boolean;
+        sku: string | null;
+      }>(owner, 'post', '/menu/products', {
+        categoryId,
+        name: `Product ${suffix}`,
+        nameAr: 'منتج',
+        description: 'A product',
+        sku: `SKU-${suffix}`,
+        basePriceMinor: 11_500,
+        taxClass: 'STANDARD',
+        isActive: false,
+        isUpsell: true,
+        imageUrl: 'https://example.test/p.png',
+      });
 
       expect(created.isActive).toBe(false);
+      expect(created.isUpsell).toBe(true);
 
       // And it is genuinely stored, not just echoed.
-      const readBack = await reads<{ isActive: boolean; sku: string | null }>(
+      const readBack = await reads<{ isActive: boolean; isUpsell: boolean; sku: string | null }>(
         owner,
         `/menu/products/${created.id}`,
       );
       expect(readBack.isActive).toBe(false);
+      expect(readBack.isUpsell).toBe(true);
       expect(readBack.sku).toBe(`SKU-${suffix}`);
     });
 
